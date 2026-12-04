@@ -23,5 +23,5 @@ lake build
 ```
 
 Verified with Lean 4 toolchain `leanprover/lean4:v4.8.0`.
-Contains 1 explicit axiom in `ScaleInvariant/Dissipation.lean` (`axiom k_B_pos : 0 &lt; k_B`).
+Contains 1 explicit axiom in `ScaleInvariant/Dissipation.lean` (`axiom k_B_pos : 0 < k_B`).
 Contains 0 sorries and zero external unproven axioms.
