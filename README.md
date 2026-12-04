@@ -11,8 +11,17 @@ This repository provides a self-contained, machine-checked Lean 4 formalization 
 3. **Restoration Dissipation Bound (`ScaleInvariant.active_restoration_dissipation_bound`):** Proof that active restoration satisfying the Landauer lower bound $Q_{\text{diss}} \ge k_B T D_{\text{KL}}(P_{\text{env}} \parallel P^*)$ yields strictly non-negative heat dissipation.
 
 ## Building the Project
+
+Ensure you have [elan](https://github.com/leanprover/elan) (the Lean version manager) installed:
+
 ```bash
+git clone git@github.com:JohnnyAReed/scale-invariant-thermodynamics.git
+cd scale-invariant-thermodynamics
 lake update
 lake build
+
 ```
-Verified with Lean 4 toolchain `leanprover/lean4:v4.8.0`. Contains **0 sorries** and zero external unproven axioms.
+
+Verified with Lean 4 toolchain `leanprover/lean4:v4.8.0`.
+Contains 1 explicit axiom in `ScaleInvariant/Dissipation.lean` (`axiom k_B_pos : 0 &lt; k_B`).
+Contains 0 sorries and zero external unproven axioms.
