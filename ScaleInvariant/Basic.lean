@@ -1,6 +1,7 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -33,7 +34,7 @@ def pushforward (R : Ω → Ω) (P : ProbDist Ω) : ProbDist Ω where
     rw [h_swap]
     have h_inner : ∀ ω : Ω, (∑ ω' : Ω, if R ω = ω' then P.prob ω else 0) = P.prob ω := by
       intro ω
-      rw [sum_ite_eq']
+      rw [sum_ite_eq]
       simp only [mem_univ, if_true]
     have h_congr : (∑ ω : Ω, ∑ ω' : Ω, if R ω = ω' then P.prob ω else 0) = ∑ ω : Ω, P.prob ω := by
       apply sum_congr rfl

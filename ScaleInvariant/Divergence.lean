@@ -1,6 +1,7 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -55,7 +56,6 @@ theorem gibbs_inequality
   have h_sum_diff : ∑ ω : Ω, (P.prob ω - Q.prob ω) = (∑ ω : Ω, P.prob ω) - (∑ ω : Ω, Q.prob ω) :=
     sum_sub_distrib
   rw [P.sum_one, Q.sum_one, sub_self] at h_sum_diff
-  rw [← h_sum_diff]
-  exact h_sum_le
+  exact le_trans (le_of_eq h_sum_diff.symm) h_sum_le
 
 end ScaleInvariant

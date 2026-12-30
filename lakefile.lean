@@ -1,12 +1,10 @@
 import Lake
 open Lake DSL
 
-package "scale-invariant-thermodynamics" where
-  version := v!"0.1.0"
-  keywords := #["thermodynamics", "information-theory", "lean4", "cybernetics"]
+package «scale-invariant-thermodynamics»
 
 require mathlib from git
-  "https://github.com/leanprover-community/mathlib4.git"
+  "https://github.com/leanprover-community/mathlib4.git" @ "v4.8.0"
 
 @[default_target]
 lean_lib «ScaleInvariant» where

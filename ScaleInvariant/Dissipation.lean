@@ -1,9 +1,11 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Fintype.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
 import ScaleInvariant.Basic
 import ScaleInvariant.Divergence
 
@@ -15,7 +17,9 @@ namespace ScaleInvariant
 variable {Ω : Type} [Fintype Ω] [DecidableEq Ω]
 
 noncomputable def k_B : ℝ := 1.380649e-23
-axiom k_B_pos : 0 < k_B
+lemma k_B_pos : 0 < k_B := by
+ unfold k_B
+ norm_num
 
 /-- Column-stochastic Markov transition kernel over Ω -/
 structure MarkovKernel (Ω : Type) [Fintype Ω] where
@@ -36,7 +40,7 @@ def applyKernel (M : MarkovKernel Ω) (P : ProbDist Ω) : ProbDist Ω where
     rw [h_swap]
     have h_factor : ∀ ω : Ω, (∑ ω' : Ω, P.prob ω * M.K ω ω') = P.prob ω * ∑ ω' : Ω, M.K ω ω' := by
       intro ω
-      exact mul_sum.symm
+      rw [mul_sum]
     have h_red : (∑ ω : Ω, ∑ ω' : Ω, P.prob ω * M.K ω ω') = ∑ ω : Ω, P.prob ω := by
       apply sum_congr rfl
       intro ω _
