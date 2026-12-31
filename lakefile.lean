@@ -8,4 +8,4 @@ require mathlib from git
 
 @[default_target]
 lean_lib «ScaleInvariant» where
-  roots := #[`ScaleInvariant.Basic, `ScaleInvariant.Divergence, `ScaleInvariant.Dissipation]
+  roots := #[`ScaleInvariant.Basic, `ScaleInvariant.Divergence, `ScaleInvariant.Dissipation, `ScaleInvariant.AxiomAudit]
