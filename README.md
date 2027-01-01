@@ -3,7 +3,7 @@
 Formal verification of non-equilibrium dissipation bounds for scale-invariant attractors under active restoration kernels on finite probability simplices.
 
 ## Overview
-This repository provides a self-contained, machine-checked Lean 4 formalization establishing the thermodynamic lower bound on heat dissipation required to maintain an invariant target prior ($P^*$) against environmental perturbations ($P_{\text{env}}$).
+This repository provides a self-contained, machine-checked Lean 4 formalization establishing the thermodynamic lower bound on heat dissipation required to maintain an invariant target prior ($P^*$) against environmental perturbations ($P_{\text{env}}$) in the thermalized ($T &gt; 0$) Landauer regime on finite probability simplices.
 
 ### Key Theorems Verified
 1. **Pushforward Mass Conservation (`ScaleInvariant.pushforward`):** Rigorous double-summation proof that deterministic coarse-graining maps on finite simplices preserve total probability mass.
